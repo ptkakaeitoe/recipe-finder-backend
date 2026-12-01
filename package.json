@@ -1,12 +1,11 @@
 {
-  "name": "recipe_express",
+  "name": "recipe-finder-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "Express API for Recipe Finder: Supabase Postgres, TheMealDB recipes, pantry matching and saved recipes",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "import-recipes": "node scripts/import-mealdb.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "import-recipes": "node scripts/import-mealdb.js"
   },
   "keywords": [],
   "author": "",
