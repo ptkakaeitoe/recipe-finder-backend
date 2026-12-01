@@ -9,7 +9,7 @@ recipes based on what is in the pantry.
    [`supabase/schema.sql`](supabase/schema.sql), and run it. This creates the tables and a starter
    pantry (Chicken, Rice, Garlic, Egg). It is safe to run again; if you ran the first version of
    this schema, it replaces the old recipe tables and keeps the pantry.
-2. Copy `.env.example` to `.env` and fill in `DATABASE_URL` (Supabase -> **Connect**) and `API_KEY`.
+2. Copy `.env.example` to `.env` and fill in `DATABASE_URL` (Supabase -> **Connect**).
 3. Install, import the recipes, and run:
 
    ```bash
@@ -24,9 +24,9 @@ recipes based on what is in the pantry.
 
 ## API
 
-Every `/api` request needs the `x-api-key` header. Responses are JSON; errors are
-`{ "error": "..." }` with status 400 (bad input), 401 (missing/wrong key), 404 (not found)
-or 500. There is no user auth yet: the pantry and saved recipes are shared by everyone.
+Responses are JSON; errors are `{ "error": "..." }` with status 400 (bad input),
+404 (not found) or 500. The API is open: there is no API key or user auth yet, so the
+pantry and saved recipes are shared by everyone.
 
 | Method | Path | Description |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ out of the counts, the match percentage and the missing list.
 
 ## Deploying on Vercel
 
-Set `DATABASE_URL` (use the **Transaction pooler** string, port 6543) and `API_KEY` in the
+Set `DATABASE_URL` (use the **Transaction pooler** string, port 6543) in the
 Vercel project's environment variables, then redeploy. Remove the old `DB_HOST`, `DB_PORT`,
 `DB_USER`, `DB_PASSWORD` and `DB_NAME` variables. Run the import from your machine, not on Vercel.
 

@@ -11,19 +11,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// API key protection
-app.use("/api", (req, res, next) => {
-    const apiKey = req.headers["x-api-key"];
-
-    if (!process.env.API_KEY || apiKey !== process.env.API_KEY) {
-        return res.status(401).json({
-            error: "Unauthorized access"
-        });
-    }
-
-    next();
-});
-
 // Test server
 app.get("/", (req, res) => {
     res.send("Recipe Finder Backend is running!");
